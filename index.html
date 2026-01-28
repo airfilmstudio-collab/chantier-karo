@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karo Travaux | Rénovation Prestige Deauville</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { 
+            --fond-creme: #f4f1ea; 
+            --anthracite: #2c3135; 
+            --or-deauville: #b3925d; 
+            --header-compact: 110px; 
+        }
+        
+        * { box-sizing: border-box; }
+        html { 
+            scroll-behavior: smooth; 
+            scroll-padding-top: var(--header-compact); 
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            margin: 0; color: var(--anthracite); 
+            background: #ffffff; 
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER DYNAMIQUE --- */
+        header { 
+            background-color: var(--fond-creme); 
+            position: sticky; top: 0; z-index: 1000; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            transition: all 0.4s ease-in-out;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background-color: rgba(244, 241, 234, 0.98);
+        }
+
+        /* Le conteneur du logo qui se rétracte proprement */
+        .logo-container {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 200px;
+            opacity: 1;
+            overflow: hidden;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        header.scrolled .logo-container {
+            max-height: 0;
+            opacity: 0;
+            margin-bottom: 0;
+            transform: translateY(-20px);
+        }
+
+        .logo img { 
+            max-width: 320px; 
+            height: auto; 
+            display: block;
+        }
+
+        .nav-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .header-call {
+            background-color: var(--anthracite);
+            color: var(--fond-creme);
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--anthracite);
+            transition: 0.3s;
+        }
+        .header-call:hover { background: transparent; color: var(--anthracite); }
+        .header-call i { color: var(--or-deauville); }
+
+        nav { display: flex; gap: 25px; }
+        nav a { 
+            text-decoration: none; color: var(--anthracite); 
+            font-weight: 700; text-transform: uppercase; font-size: 0.75em; 
+            letter-spacing: 2px; 
+        }
+
+        /* --- HERO IMAGE --- */
+        .hero { 
+            height: 75vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; background-position: center;
+            color: white; text-align: center; padding: 0 20px;
+        }
+        .hero h1 { font-size: clamp(2em, 6vw, 4em); letter-spacing: 8px; text-transform: uppercase; margin: 0; }
+        .hero p { font-size: 1.2em; margin-top: 20px; color: var(--fond-creme); }
+
+        /* --- SECTIONS --- */
+        .section-main { padding: 100px 20px; max-width: 1200px; margin: auto; }
+        h2 { text-align: center; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 50px; }
+        h2::after { content: ""; display: block; width: 60px; height: 3px; background: var(--or-deauville); margin: 20px auto; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { padding: 50px 30px; text-align: center; background: #fdfcf9; border: 1px solid #eee; transition: 0.3s; }
+        .card i { font-size: 2.5em; color: var(--or-deauville); margin-bottom: 20px; }
+
+        #expertise { background-color: var(--fond-creme); }
+        .expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: center; }
+        .step img { width: 180px; height: 180px; margin-bottom: 20px; border-radius: 50%; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        .flex-contact { display: grid; grid-template-columns: 1fr 1fr; }
+        .contact-info { padding: 60px; background: var(--anthracite); color: white; }
+        .contact-form { padding: 60px; background: #f9f9f9; }
+        
+        .map-box { height: 300px; margin-top: 30px; border: 2px solid var(--or-deauville); }
+
+        input, textarea { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #ddd; }
+        .btn-submit { width: 100%; background: var(--or-deauville); color: white; padding: 18px; border: none; font-weight: bold; cursor: pointer; letter-spacing: 2px; }
+
+        footer { padding: 50px; text-align: center; background: #1a1e21; color: white; font-size: 0.8em; }
+
+        @media (max-width: 900px) {
+            .flex-contact { grid-template-columns: 1fr; }
+            .logo img { max-width: 240px; }
+            :root { --header-compact: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+<header id="mainHeader">
+    <div class="logo-container">
+        <div class="logo">
+            <img src="logo.png" alt="Karo Travaux Deauville">
+        </div>
+    </div>
+    
+    <div class="nav-actions">
+        <a href="tel:06XXXXXXXX" class="header-call">
+            <i class="fas fa-phone-alt"></i> UNE QUESTION ? APPELEZ-NOUS
+        </a>
+        <nav>
+            <a href="#prestations">Prestations</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>KARO TRAVAUX</h1>
+    <p>Rénovation & Agencement d'exception à Deauville</p>
+</section>
+
+<section id="prestations" class="section-main">
+    <h2>Nos Prestations</h2>
+    <div class="services-grid">
+        <div class="card">
+            <i class="fas fa-tools"></i>
+            <h3>Rénovation Totale</h3>
+            <p>Gestion de projet de A à Z pour vos villas et appartements.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-couch"></i>
+            <h3>Agencement</h3>
+            <p>Conception sur-mesure pour optimiser chaque mètre carré.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-paint-roller"></i>
+            <h3>Finitions</h3>
+            <p>L'art du détail avec des peintures et matériaux nobles.</p>
+        </div>
+    </div>
+</section>
+
+<section id="expertise" class="section-main">
+    <div style="max-width:1200px; margin:auto;">
+        <h2>Notre Expertise</h2>
+        <div class="expertise-grid">
+            <div class="step"><img src="etape1.png" alt="1"><h3>1. Contact</h3></div>
+            <div class="step"><img src="etape2.png" alt="2"><h3>2. Conception</h3></div>
+            <div class="step"><img src="etape3.png" alt="3"><h3>3. Chantier</h3></div>
+            <div class="step"><img src="etape4.png" alt="4"><h3>4. Livraison</h3></div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="flex-contact">
+    <div class="contact-form">
+        <h2>Votre Devis Gratuit</h2>
+        <form>
+            <input type="text" placeholder="VOTRE NOM" required>
+            <input type="tel" placeholder="TÉLÉPHONE" required>
+            <textarea rows="6" placeholder="VOTRE PROJET..."></textarea>
+            <button type="submit" class="btn-submit">ENVOYER LA DEMANDE</button>
+        </form>
+    </div>
+    <div class="contact-info">
+        <h3>Contact</h3>
+        <p>Expert local en Normandie.</p>
+        <p><i class="fas fa-phone"></i> 06 XX XX XX XX</p>
+        <div class="map-box">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10408.369528646736!2d0.06648785465545934!3d49.35987157640398!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e034bad4578671%3A0x400a400b4847bc0!2s14800%20Deauville!5e0!3m2!1sfr!2sfr!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p><strong>KARO TRAVAUX DEAUVILLE</strong></p>
+    <p>© 2026 - Rénovation Immobilière de Prestige</p>
+</footer>
+
+<script>
+    window.onscroll = function() {
+        const header = document.getElementById("mainHeader");
+        if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+            header.classList.add("scrolled");
+        } else {
+            header.classList.remove("scrolled");
+        }
+    };
+</script>
+
+</body>
+</html>
